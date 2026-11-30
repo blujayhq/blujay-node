@@ -46,7 +46,7 @@ http.createServer((req, res) => {
                 console.log(`Failed ${event.data.message_id}: ${event.data.failure?.reason ?? "no reason given"}`);
                 break;
             case "contact.assigned":
-                console.log("A contact was assigned:", event.data);
+                console.log(`Assigned ${event.data.contact.first_name ?? event.data.contact.contact_id}`);
                 break;
             default:
                 console.log(`Received ${event.event_type}`);

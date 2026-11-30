@@ -8,17 +8,17 @@ import type * as Blujay from "../index.js";
 export interface MessageUnsentWebhookData {
     message_id: Blujay.MessageId;
     chat_id: Blujay.ChatId;
-    /** From payload version `2026-10-03`. Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`. */
+    /** Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`. */
     chat_type?: Blujay.ChatType | undefined;
-    /** From payload version `2026-10-03`. The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name. */
+    /** The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name. */
     group_display_name?: (string | null) | undefined;
-    /** From payload version `2026-10-03`, on a message you sent in a direct chat. Who it went to. Omitted for a group chat, and when the address can't be read. */
+    /** Who a message you sent in a direct chat went to. Omitted for a group chat, and when the address can't be read. */
     recipient?: Blujay.MessageWebhookRecipient | undefined;
     phone_number_id: Blujay.PhoneNumberId;
-    /** The contact in a direct chat. For a message you received, its contact; from payload version `2026-10-03` also for a message you sent, the same as `recipient.contact_id`. */
+    /** The contact in a direct chat. For a message you received, its contact; for a message you sent, the same as `recipient.contact_id`. */
     contact_id?: Blujay.ContactId | undefined;
     sender?: Blujay.MessageSender | undefined;
-    /** From payload version `2026-10-03`. The teammate who sent the message; null for a contact's message. */
+    /** The teammate who sent the message; null for a contact's message. */
     team_member_id?: (Blujay.MessageTeamMemberId | null) | undefined;
     unsent_at: string;
     unsent_scope: MessageUnsentWebhookData.UnsentScope;

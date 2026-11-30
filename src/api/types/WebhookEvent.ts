@@ -25,9 +25,9 @@ export type WebhookEvent =
     | Blujay.WebhookEvent.MessageUnsent
     | Blujay.WebhookEvent.PhoneNumberAssigned
     | Blujay.WebhookEvent.PhoneNumberReleased
-    | Blujay.WebhookEvent.PhoneNumberStatusUpdated
     | Blujay.WebhookEvent.ContactTagAdded
-    | Blujay.WebhookEvent.ContactAssigned;
+    | Blujay.WebhookEvent.ContactAssigned
+    | Blujay.WebhookEvent.PhoneNumberStatusUpdated;
 
 export namespace WebhookEvent {
     export interface CallEnded extends Blujay.CallEndedWebhookEvent {
@@ -106,15 +106,15 @@ export namespace WebhookEvent {
         event_type: "phone_number.released";
     }
 
-    export interface PhoneNumberStatusUpdated extends Blujay.GenericWebhookEvent {
-        event_type: "phone_number.status_updated";
-    }
-
-    export interface ContactTagAdded extends Blujay.GenericWebhookEvent {
+    export interface ContactTagAdded extends Blujay.ContactTagAddedWebhookEvent {
         event_type: "contact.tag_added";
     }
 
-    export interface ContactAssigned extends Blujay.GenericWebhookEvent {
+    export interface ContactAssigned extends Blujay.ContactAssignedWebhookEvent {
         event_type: "contact.assigned";
+    }
+
+    export interface PhoneNumberStatusUpdated extends Blujay.GenericWebhookEvent {
+        event_type: "phone_number.status_updated";
     }
 }

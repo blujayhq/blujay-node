@@ -3,18 +3,18 @@
 import type * as Blujay from "../index.js";
 
 /**
- * `data` for `message.accepted`, `message.sent`, `message.delivered`, `message.read` and `message.failed`. Every version carries `message_id`, `chat_id`, `phone_number_id` and `status`. `2026-08-01` adds `direction`, the services, the timestamps, `failure` and `degradations`; `2026-08-20` makes `requested_service` the service you asked for; `2026-09-02` adds `parts` and the media `failure_code` values; `2026-10-03` adds `reply_to`, `team_member_id`, `chat_type`, `group_display_name`, and for a direct chat `recipient` and `contact_id`. `2026-06-14` carries only the four base fields (plus `failure_code` when the number was retired).
+ * `data` for `message.accepted`, `message.sent`, `message.delivered`, `message.read` and `message.failed`. A message you sent in a direct chat also says who it went to in `recipient` and `contact_id`.
  */
 export interface MessageLifecycleWebhookData {
     message_id: Blujay.MessageId;
     chat_id: Blujay.ChatId;
-    /** From payload version `2026-10-03`. Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`. */
+    /** Whether the message is in a one-to-one chat or a group chat, the same as the chat's `type`. */
     chat_type?: Blujay.ChatType | undefined;
-    /** From payload version `2026-10-03`. The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name. */
+    /** The group's name, the same as the chat's `display_name`; null for a direct chat or a group with no name. */
     group_display_name?: (string | null) | undefined;
-    /** From payload version `2026-10-03`, on a message you sent in a direct chat with a contact your workspace still has. The same as `recipient.contact_id`. */
+    /** On a message you sent in a direct chat with a contact your workspace still has. The same as `recipient.contact_id`. */
     contact_id?: Blujay.ContactId | undefined;
-    /** From payload version `2026-10-03`, on a message you sent in a direct chat. Who it went to. Omitted for a group chat, and when the address can't be read. */
+    /** Who a message you sent in a direct chat went to. Omitted for a group chat, and when the address can't be read. */
     recipient?: Blujay.MessageWebhookRecipient | undefined;
     phone_number_id: Blujay.PhoneNumberId;
     status: MessageLifecycleWebhookData.Status;

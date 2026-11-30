@@ -6,7 +6,7 @@ export interface ReactionWebhookData {
     message_id: Blujay.MessageId;
     chat_id: Blujay.ChatId;
     phone_number_id: Blujay.PhoneNumberId;
-    /** The reaction. From webhook version `2026-10-30`, contacts' emoji reactions arrive as `custom` with `emoji`, and stickers as `sticker` with `sticker`; subscriptions pinned to earlier versions receive only the six standard tapbacks here, and the others as `message.received`. */
+    /** The reaction. Contacts' emoji reactions arrive as `custom` with `emoji`, and stickers as `sticker` with `sticker`. */
     reaction: ReactionWebhookData.Reaction;
     reactor: Blujay.ReactionReactor;
     occurred_at: string;
@@ -15,7 +15,7 @@ export interface ReactionWebhookData {
 
 export namespace ReactionWebhookData {
     /**
-     * The reaction. From webhook version `2026-10-30`, contacts' emoji reactions arrive as `custom` with `emoji`, and stickers as `sticker` with `sticker`; subscriptions pinned to earlier versions receive only the six standard tapbacks here, and the others as `message.received`.
+     * The reaction. Contacts' emoji reactions arrive as `custom` with `emoji`, and stickers as `sticker` with `sticker`.
      */
     export interface Reaction {
         type: Blujay.ReactionKind;

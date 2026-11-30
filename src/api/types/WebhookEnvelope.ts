@@ -4,7 +4,7 @@ import type * as Blujay from "../index.js";
 
 export interface WebhookEnvelope {
     api_version: WebhookEnvelope.ApiVersion;
-    webhook_version: Blujay.WebhookPayloadVersion;
+    webhook_version: Blujay.WebhookEventPayloadVersion;
     event_type: Blujay.WebhookEventType;
     event_id: Blujay.EventId;
     created_at: string;
@@ -14,11 +14,12 @@ export interface WebhookEnvelope {
     /** The subscription that matched. Events for a reseller partner subscription always carry the partner subscription's ID, for every customer. */
     subscription_id: Blujay.WebhookSubscriptionId;
     /**
-     * The event's details. The shape depends on `event_type` and the subscription's payload version.
-     * - Message events on version `2026-09-02` and later include `parts`. A media part gives the `attachment_id`, file details and a `download_url`.
-     * - `message.received` events for group messages, and for direct messages from someone who isn't a contact (an email address, a short code or a number outside the US), include `sender` on every version. From version `2026-10-03`, a contact's direct messages include `sender` too, with the same `contact_id`. Check `sender.type` to skip `short_code` alerts.
-     * - Version `2026-10-03` adds `reply_to` to every message event (the same object as in message reads, or null). Earlier versions never include it.
-     * - `message.failed` events may include a `failure_code` you can act on. On version `2026-08-01` and later they also include `failure` with a `code` and a readable `reason`. `failure.code` is one of `network_rejected` (the messaging network rejected the message), `service_mismatch`, `sender_unavailable`, `sender_retired`, `recipient_unavailable`, `reply_requires_imessage`, `dispatch_unavailable`, `unsupported_content` (content the selected service can't send, such as a file type or size it doesn't carry) or `delivery_failed`.
+     * The event's details. The shape depends on `event_type`.
+     * - Message events include `parts`. A media part gives the `attachment_id`, file details and a `download_url`.
+     * - `message.received` events for group messages, and for direct messages from someone who isn't a contact (an email address, a short code or a number outside the US), include `sender`. A contact's direct messages include `sender` too, with the same `contact_id`. Check `sender.type` to skip `short_code` alerts.
+     * - Every message event includes `reply_to` (the same object as in message reads, or null).
+     * - `message.failed` events may include a `failure_code` you can act on. They also include `failure` with a `code` and a readable `reason`. `failure.code` is one of `network_rejected` (the messaging network rejected the message), `service_mismatch`, `sender_unavailable`, `sender_retired`, `recipient_unavailable`, `reply_requires_imessage`, `dispatch_unavailable`, `unsupported_content` (content the selected service can't send, such as a file type or size it doesn't carry) or `delivery_failed`.
+     * - `contact.tag_added` and `contact.assigned` include the `contact` as `GET /v1/contacts/{contact_id}` returns it, with `first_name`, `last_name` and `company` when it has them.
      */
     data: Record<string, unknown>;
 }

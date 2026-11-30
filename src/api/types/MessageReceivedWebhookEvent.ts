@@ -7,7 +7,7 @@ import type * as Blujay from "../index.js";
  */
 export interface MessageReceivedWebhookEvent {
     api_version: MessageReceivedWebhookEvent.ApiVersion;
-    webhook_version: Blujay.WebhookPayloadVersion;
+    webhook_version: Blujay.WebhookEventPayloadVersion;
     event_id: Blujay.EventId;
     created_at: string;
     trace_id: Blujay.TraceId;
